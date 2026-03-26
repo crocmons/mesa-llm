@@ -14,6 +14,8 @@ from examples.epstein_civil_violence.model import EpsteinModel
 from mesa_llm.parallel_stepping import enable_automatic_parallel_stepping
 from mesa_llm.reasoning.react import ReActReasoning
 
+import utils.transport
+import utils.session
 # Suppress Pydantic serialization warnings
 warnings.filterwarnings(
     "ignore",
@@ -49,6 +51,7 @@ model_params = {
     "height": 10,
     "reasoning": ReActReasoning,
     "llm_model": "openai/gpt-4o-mini",
+    "api_base": None,
     "vision": 5,
     "parallel_stepping": True,
 }
@@ -62,6 +65,7 @@ model = EpsteinModel(
     reasoning=model_params["reasoning"],
     llm_model=model_params["llm_model"],
     vision=model_params["vision"],
+    api_base=model_params["api_base"],
     seed=model_params["seed"]["value"],
     parallel_stepping=model_params["parallel_stepping"],
 )
